@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survive UOW — Student Life Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="doodle-bg" aria-hidden="true"></div>
+
+  <!-- Onboarding -->
+  <div id="onboarding" class="onboarding hidden">
+    <div class="onboarding-card doodle-box">
+      <img src="assets/uow-logo.svg" alt="UOW Malaysia" class="uow-logo-lg">
+      <h1>Survive UOW</h1>
+      <p class="subtitle">Your doodle-powered survival kit for UOW Malaysia campus life 🎓</p>
+      <form id="onboarding-form">
+        <label for="student-name">Your name</label>
+        <input type="text" id="student-name" class="doodle-input" placeholder="e.g. Aina Rahman" required maxlength="40">
+        <label for="student-email">UOW email (optional)</label>
+        <input type="email" id="student-email" class="doodle-input" placeholder="you@uow.edu.my">
+        <button type="submit" class="btn btn-primary btn-block">Let's survive! ✏️</button>
+      </form>
+      <p class="hint">Saved locally in your browser. Hit Reset in the sidebar to reload demo data.</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar doodle-sidebar">
+      <div class="sidebar-header">
+        <img src="assets/uow-logo.svg" alt="UOW Malaysia" class="uow-logo">
+        <span class="logo-text">Survive UOW</span>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="nav-section">~ home ~</span>
+        <button class="nav-item active" data-view="dashboard">🏠 Dashboard</button>
+
+        <span class="nav-section">~ study ~</span>
+        <button class="nav-item" data-view="assignments">📝 Assignments <span class="badge" id="assignments-badge"></span></button>
+        <button class="nav-item" data-view="timetable">📅 Timetable</button>
+        <button class="nav-item" data-view="attendance">✅ Attendance</button>
+        <button class="nav-item" data-view="transcript">📜 Transcript & GPA</button>
+
+        <span class="nav-section">~ campus ~</span>
+        <button class="nav-item" data-view="clubs">🎪 Club Enrolments</button>
+        <button class="nav-item" data-view="cafeteria">🍜 Cafeteria</button>
+        <button class="nav-item" data-view="budget">💸 Budget</button>
+        <button class="nav-item" data-view="news">📰 UOW News</button>
+        <button class="nav-item" data-view="gossip">☕ Gossip</button>
+
+        <span class="nav-section">~ social ~</span>
+        <button class="nav-item" data-view="messages">💬 Messages <span class="badge" id="messages-badge"></span></button>
+        <button class="nav-item" data-view="groups">👥 Groups</button>
+
+        <span class="nav-section">~ play ~</span>
+        <button class="nav-item" data-view="games">🎮 Games</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar">A</div>
+          <div class="user-info">
+            <span class="user-name" id="user-name-display">Student</span>
+            <button class="link-btn" id="reset-data-btn">Reset data</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle" class="page-subtitle">surviving another day at UOW</p>
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn btn-ghost" id="notif-toggle">
+            🔔 <span id="notif-status">Reminders off</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card doodle-stat"><span class="stat-label">Due this week</span><span class="stat-value" id="stat-due-week">0</span></div>
+          <div class="stat-card doodle-stat warn"><span class="stat-label">Overdue</span><span class="stat-value" id="stat-overdue">0</span></div>
+          <div class="stat-card doodle-stat"><span class="stat-label">GPA</span><span class="stat-value" id="stat-gpa">—</span></div>
+          <div class="stat-card doodle-stat"><span class="stat-label">Budget left</span><span class="stat-value" id="stat-budget">RM 0</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="doodle-box card">
+            <div class="card-header"><h3>⏰ Deadlines</h3><button class="link-btn dark" data-goto="assignments">all →</button></div>
+            <div id="dashboard-deadlines" class="list-empty-state">nothing due… yet 👀</div>
+          </div>
+          <div class="doodle-box card">
+            <div class="card-header"><h3>📅 Today</h3><button class="link-btn dark" data-goto="timetable">timetable →</button></div>
+            <div id="dashboard-schedule" class="list-empty-state">free day!</div>
+          </div>
+          <div class="doodle-box card wide">
+            <div class="card-header"><h3>📰 Latest UOW News</h3><button class="link-btn dark" data-goto="news">more →</button></div>
+            <div id="dashboard-news" class="list-empty-state">no news</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assignments -->
+      <section id="view-assignments" class="view">
+        <div class="view-toolbar">
+          <div class="filter-tabs doodle-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="pending">Pending</button>
+            <button class="filter-tab" data-filter="done">Done</button>
+            <button class="filter-tab" data-filter="overdue">Overdue</button>
+          </div>
+          <button class="btn btn-primary" id="add-assignment-btn">+ Assignment</button>
+        </div>
+        <div id="assignments-list" class="assignments-list"></div>
+      </section>
+
+      <!-- Timetable -->
+      <section id="view-timetable" class="view">
+        <div class="view-toolbar">
+          <div class="filter-tabs doodle-tabs">
+            <button class="filter-tab active" data-timetable-filter="all">All</button>
+            <button class="filter-tab" data-timetable-filter="class">Classes</button>
+            <button class="filter-tab" data-timetable-filter="club">Clubs</button>
+          </div>
+          <button class="btn btn-primary" id="add-slot-btn">+ Add Slot</button>
+        </div>
+        <div class="timetable-wrapper doodle-box"><div id="timetable-grid" class="timetable-grid"></div></div>
+      </section>
+
+      <!-- Attendance -->
+      <section id="view-attendance" class="view">
+        <div class="view-toolbar">
+          <div class="filter-tabs doodle-tabs">
+            <button class="filter-tab active" data-attendance-filter="all">All</button>
+            <button class="filter-tab" data-attendance-filter="present">Present</button>
+            <button class="filter-tab" data-attendance-filter="absent">Absent</button>
+            <button class="filter-tab" data-attendance-filter="late">Late</button>
+          </div>
+          <button class="btn btn-primary" id="add-attendance-btn">+ Log</button>
+        </div>
+        <div id="attendance-summary" class="attendance-summary"></div>
+        <div id="attendance-list"></div>
+      </section>
+
+      <!-- Transcript -->
+      <section id="view-transcript" class="view">
+        <div class="gpa-banner doodle-box" id="gpa-banner">
+          <div class="gpa-main"><span class="gpa-label">Cumulative GPA</span><span class="gpa-value" id="gpa-value">0.00</span></div>
+          <div class="gpa-details">
+            <div><span class="gpa-stat-label">Credits</span><span id="gpa-credits">0</span></div>
+            <div><span class="gpa-stat-label">Courses</span><span id="gpa-courses">0</span></div>
+          </div>
+        </div>
+        <div class="view-toolbar"><button class="btn btn-primary" id="add-transcript-btn">+ Add Grade</button></div>
+        <div id="transcript-list" class="transcript-table-wrap"></div>
+      </section>
+
+      <!-- Clubs -->
+      <section id="view-clubs" class="view">
+        <div class="view-toolbar">
+          <div class="filter-tabs doodle-tabs">
+            <button class="filter-tab active" data-club-filter="all">All Clubs</button>
+            <button class="filter-tab" data-club-filter="joined">My Clubs</button>
+            <button class="filter-tab" data-club-filter="available">Available</button>
+            <button class="filter-tab" data-club-filter="sports">Sports</button>
+            <button class="filter-tab" data-club-filter="arts">Arts</button>
+            <button class="filter-tab" data-club-filter="tech">Tech</button>
+          </div>
+        </div>
+        <p class="clubs-intro" id="clubs-count">20 clubs on campus</p>
+        <div id="clubs-list" class="clubs-grid"></div>
+      </section>
+
+      <!-- Cafeteria -->
+      <section id="view-cafeteria" class="view">
+        <p class="page-intro">Order from campus stalls — green = open, red = closed 🍽️</p>
+        <div class="cafeteria-layout">
+          <div id="cafeteria-stalls" class="stalls-grid"></div>
+          <div class="cafeteria-right">
+            <div id="cafeteria-menu" class="doodle-box menu-panel"></div>
+            <div id="cafeteria-cart" class="doodle-box cart-panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Budget -->
+      <section id="view-budget" class="view">
+        <div class="billing-summary" id="budget-summary"></div>
+        <div id="budget-bar" class="budget-bar-wrap"></div>
+        <div class="view-toolbar">
+          <div class="filter-tabs doodle-tabs">
+            <button class="filter-tab active" data-budget-filter="all">All</button>
+            <button class="filter-tab" data-budget-filter="expense">Expenses</button>
+            <button class="filter-tab" data-budget-filter="income">Income</button>
+            <button class="filter-tab" data-budget-filter="food">Food</button>
+            <button class="filter-tab" data-budget-filter="transport">Transport</button>
+          </div>
+          <button class="btn btn-primary" id="add-expense-btn">+ Log Expense</button>
+        </div>
+        <div id="budget-list"></div>
+      </section>
+
+      <!-- UOW News -->
+      <section id="view-news" class="view">
+        <p class="page-intro">Official-ish campus updates from UOW Malaysia 📢</p>
+        <div id="news-list" class="news-grid"></div>
+      </section>
+
+      <!-- Gossip -->
+      <section id="view-gossip" class="view">
+        <div class="view-toolbar">
+          <p class="page-intro" style="margin:0">Campus tea — stay anonymous if you dare ☕👀</p>
+          <button class="btn btn-primary" id="post-gossip-btn">+ Spill Tea</button>
+        </div>
+        <div id="gossip-feed" class="gossip-grid"></div>
+      </section>
+
+      <!-- Messages -->
+      <section id="view-messages" class="view">
+        <div class="messages-layout">
+          <div class="messages-sidebar doodle-box">
+            <div class="messages-sidebar-header"><h3>Friends</h3><button class="btn btn-sm btn-ghost" id="add-friend-btn">+</button></div>
+            <div id="friends-list" class="friends-list"></div>
+          </div>
+          <div class="chat-panel doodle-box">
+            <div id="chat-empty" class="chat-empty"><p>💬 pick a friend to chat</p></div>
+            <div id="chat-active" class="chat-active hidden">
+              <div class="chat-header"><div class="avatar" id="chat-friend-avatar">F</div><span id="chat-friend-name">Friend</span></div>
+              <div id="chat-messages" class="chat-messages"></div>
+              <form id="chat-form" class="chat-input-bar">
+                <input type="text" id="chat-input" class="doodle-input" placeholder="say something…" autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Groups -->
+      <section id="view-groups" class="view">
+        <div class="view-toolbar"><button class="btn btn-primary" id="create-group-btn">+ Create Group</button></div>
+        <div class="groups-layout">
+          <div class="groups-sidebar doodle-box"><div id="groups-list" class="groups-list"></div></div>
+          <div class="group-panel doodle-box">
+            <div id="group-empty" class="chat-empty"><p>👥 select a study group</p></div>
+            <div id="group-active" class="group-active hidden">
+              <div class="group-header">
+                <div><h3 id="group-name-display">Group</h3><p id="group-desc-display" class="group-desc"></p></div>
+                <button class="btn btn-sm btn-ghost" id="add-group-member-btn">+ Member</button>
+              </div>
+              <div class="group-tabs">
+                <button class="group-tab active" data-group-tab="chat">Chat</button>
+                <button class="group-tab" data-group-tab="tasks">Tasks</button>
+                <button class="group-tab" data-group-tab="resources">Resources</button>
+              </div>
+              <div id="group-tab-chat" class="group-tab-content active">
+                <div id="group-chat-messages" class="chat-messages"></div>
+                <form id="group-chat-form" class="chat-input-bar">
+                  <input type="text" id="group-chat-input" class="doodle-input" placeholder="message…" autocomplete="off">
+                  <button type="submit" class="btn btn-primary btn-sm">Send</button>
+                </form>
+              </div>
+              <div id="group-tab-tasks" class="group-tab-content">
+                <div class="group-tasks-toolbar"><button class="btn btn-sm btn-primary" id="add-group-task-btn">+ Task</button></div>
+                <div id="group-tasks-list" class="group-tasks-list"></div>
+              </div>
+              <div id="group-tab-resources" class="group-tab-content">
+                <div class="group-tasks-toolbar"><button class="btn btn-sm btn-primary" id="add-resource-btn">+ Resource</button></div>
+                <div id="group-resources-list" class="group-resources-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Games -->
+      <section id="view-games" class="view">
+        <div class="games-hub" id="games-hub">
+          <div class="game-card doodle-box" data-game="math"><div class="game-icon">🔢</div><h3>Math Quiz</h3><p>60 seconds of chaos</p><span class="game-best" id="best-math">Best: —</span></div>
+          <div class="game-card doodle-box" data-game="vocab"><div class="game-icon">📚</div><h3>Vocab Cards</h3><p>Learn fancy words</p><span class="game-best" id="best-vocab">Best: —</span></div>
+          <div class="game-card doodle-box" data-game="memory"><div class="game-icon">🧠</div><h3>Memory Match</h3><p>Match the doodles</p><span class="game-best" id="best-memory">Best: — moves</span></div>
+        </div>
+        <div id="game-area" class="game-area doodle-box hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal doodle-box" id="modal">
+      <div class="modal-header"><h3 id="modal-title">Modal</h3><button class="modal-close" id="modal-close">&times;</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/academics.js"></script>
+  <script src="js/campus.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
